@@ -1,0 +1,60 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>{{ title }}</h1>
+    <p>Cantos de aves registrados en Guatemala (API Xeno-canto)</p>
+  </header>
+
+  <main class="app-main">
+    <div *ngIf="loading" class="status-msg">
+      Cargando grabaciones...
+    </div>
+
+    <div *ngIf="error" class="status-msg error">
+      {{ error }}
+    </div>
+
+    <div *ngIf="!loading && !error && recordings.length === 0" class="status-msg">
+      No se encontraron grabaciones.
+    </div>
+
+    <section class="card-list" *ngIf="!loading && recordings.length > 0">
+      <article class="record-card" *ngFor="let rec of recordings">
+        <h2 class="species-name">
+          {{ getSpeciesName(rec) }}
+        </h2>
+        <p class="common-name">
+          {{ rec.en }}
+        </p>
+
+        <div class="meta">
+          <div>
+            <span class="label">Lugar:</span>
+            <span>{{ rec.loc }} ({{ rec.cnt }})</span>
+          </div>
+          <div>
+            <span class="label">Fecha:</span>
+            <span>{{ rec.date }} {{ rec.time }}</span>
+          </div>
+          <div>
+            <span class="label">Grabado por:</span>
+            <span>{{ rec.rec }}</span>
+          </div>
+          <div>
+            <span class="label">Tipo:</span>
+            <span>{{ rec.type }}</span>
+          </div>
+          <div>
+            <span class="label">Duración:</span>
+            <span>{{ rec.length }}</span>
+          </div>
+        </div>
+
+        <audio
+          class="audio-player"
+          [src]="getAudioUrl(rec)"
+          controls>
+        </audio>
+      </article>
+    </section>
+  </main>
+</div>
